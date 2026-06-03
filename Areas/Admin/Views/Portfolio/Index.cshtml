@@ -1,0 +1,50 @@
+﻿@using sim2n.Areas.Admin.ViewModels
+@model List<GetPortfolioVM>
+@{
+    int count = 0;
+}
+<div class="row">
+    <div class="col-lg-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 controller="member" action="Index">Portfolio Table</h4>
+                <a asp-action="Create" class="btn btn-success">Create</a>
+                
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Count</th>
+                                <th>Image</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Settings</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (GetPortfolioVM getPortfolioVM in Model)
+                            {
+                                <tr>
+                                    <td>@(++count)</td>
+                                    <td>
+                                        <img src="~/assets/images/@getPortfolioVM.Image" alt="Alternate Text" />
+                                    </td>
+                                    <td>@getPortfolioVM.Title</td>
+                                    <td>@getPortfolioVM.Category</td>
+                                    <td>
+                                        <a class="btn btn-info"asp-action="detail">Detail</a>
+                                        <a class="btn btn-warning"asp-action="update">Update</a>
+                                        <a class="btn btn-danger"asp-action="delete">Delete</a>
+
+                                    </td>
+                                    <td><label class="badge badge-danger">Pending</label></td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>>
+    </div>>
