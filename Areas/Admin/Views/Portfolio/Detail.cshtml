@@ -1,0 +1,35 @@
+﻿@model DetailPortfolioVM﻿
+
+<main>
+    <header>
+        <div class="header-title">Resource Management</div>
+        <div class="header-user">Admin User</div>
+    </header>
+
+    <div class="content-container">
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Portfolio Details</h2>
+                <a asp-action="index" class="btn btn-cancel">Back to List</a>
+            </div>
+
+            <div class="details-view">
+                <img src="~/assets/images/@Model.Image" alt="Worker Profile" class="details-image">
+
+                <!-- Info Fields -->
+                <div class="details-info">
+                    <div class="details-row">
+                        <div class="details-label">Title</div>
+                        <div class="details-value">@Model.Title</div>
+                    </div>
+
+                    <div class="details-row">
+                        <div class="details-label">Category</div>
+                        <div class="details-value">@Model.Category</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

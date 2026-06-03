@@ -101,6 +101,7 @@ wwwroot\assets\fonts\slick.eot
 wwwroot\assets\fonts\slick.svg
 wwwroot\assets\fonts\slick.ttf
 wwwroot\assets\fonts\slick.woff
+wwwroot\assets\images\3db46d9c-a7bf-419d-855d-05b80b408d0dEkran görüntüsü 2023-11-15 143637.png
 wwwroot\assets\images\about-dec-v2.png
 wwwroot\assets\images\about-dec-v3.png
 wwwroot\assets\images\about-dec.png

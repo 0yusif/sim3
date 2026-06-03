@@ -32,9 +32,9 @@
                                     <td>@getPortfolioVM.Title</td>
                                     <td>@getPortfolioVM.Category</td>
                                     <td>
-                                        <a class="btn btn-info"asp-action="detail">Detail</a>
-                                        <a class="btn btn-warning"asp-action="update">Update</a>
-                                        <a class="btn btn-danger"asp-action="delete">Delete</a>
+                                        <a asp-action="Update" asp-route-id="@getPortfolioVM.Id" class="btn btn-sm btn-warning">Update</a>
+                                        <a asp-action="Detail" asp-route-id="@getPortfolioVM.Id" class="btn btn-sm btn-info">Details</a>
+                                        <a asp-action="Delete" asp-route-id="@getPortfolioVM.Id" class="btn btn-sm btn-danger">Delete</a>
 
                                     </td>
                                     <td><label class="badge badge-danger">Pending</label></td>

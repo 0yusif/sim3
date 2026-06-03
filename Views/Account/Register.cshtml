@@ -1,0 +1,99 @@
+﻿@using sim2n.ViewModels.Account
+@model RegisterVM
+
+<style>
+    .register-page {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        padding: 60px 20px;
+    }
+
+    .register-wrapper {
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto;
+    }
+
+    .register-card {
+        padding: 42px;
+        border-radius: 24px;
+    }
+
+        .register-card .form-control,
+        .register-card .input-group-text {
+            min-height: 58px;
+            font-size: 16px;
+            border-radius: 12px;
+        }
+
+        .register-card .form-label {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .register-card .form-gap {
+            margin-bottom: 24px;
+        }
+
+        .register-card .btn {
+            min-height: 58px;
+            font-size: 18px;
+        }
+</style>
+
+<section class="register-page">
+    <div class="register-wrapper">
+        <div class="card border-0 shadow-sm bg-white register-card">
+            <div class="card-body p-0">
+                <h1 class="fw-bold text-dark mb-2">Register</h1>
+                <p class="text-muted mb-5 fs-5">Please fill in the details below to register.</p>
+
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="row g-4 form-gap">
+                        <div class="col-sm-6">
+                            <label for="firstName" class="form-label fw-semibold text-secondary">First Name</label>
+                            <input asp-for="FirstName" type="text" class="form-control" id="firstName" name="FirstName" placeholder="First name">
+                            <span asp-validation-for="FirstName" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="lastName" class="form-label fw-semibold text-secondary">Last Name</label>
+                            <input asp-for="LastName" type="text" class="form-control" id="lastName" name="LastName" placeholder="Last name">
+                            <span asp-validation-for="LastName" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-gap">
+                        <label for="userName" class="form-label fw-semibold text-secondary">Username</label>
+                        <input asp-for="Username" type="text" class="form-control" id="userName" name="UserName" placeholder="&#64;username">
+                        <span asp-validation-for="Username" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-gap">
+                        <label for="email" class="form-label fw-semibold text-secondary">Email Address</label>
+                        <input asp-for="Email" type="email" class="form-control" id="email" name="Email" placeholder="name&#64;example.com">
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-gap">
+                        <label for="password" class="form-label fw-semibold text-secondary">Password</label>
+                        <input asp-for="Password" type="password" class="form-control" id="password" name="Password" placeholder="Password">
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-gap">
+                        <label for="confirmPassword" class="form-label fw-semibold text-secondary">Confirm Password</label>
+                        <input asp-for="ConfirmPassword" type="password" class="form-control" id="confirmPassword" name="ConfirmPassword" placeholder="Confirm password">
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 fw-bold rounded-3">
+                        Register
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,42 @@
+﻿@model UpdatePortfolioVM
+<main>
+    <header>
+        <div class="header-title">Resource Management</div>
+        <div class="header-user">Admin User</div>
+    </header>
+
+    <div class="content-container">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Update Portfolio</h2>
+            </div>
+            <form method="post" enctype="multipart/form-data" id="create-form">
+                <input asp-for="Image" type="hidden" />
+                <div class="form-group">
+                    <label>Current Image</label>
+                    <div style="margin-bottom: 12px;">
+                        <img src="~/assets/images/@Model.Image" alt="Current Image" style="width: 360px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border-color);">
+                    </div>
+                    <label for="input-image">Upload Image</label>
+                    <input asp-for="Photo" id="input-image" class="form-control" accept="image/*">
+                    <span asp-validation-for="Photo" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label for="input-name">Title</label>
+                    <input asp-for="Title" type="text" id="input-name" class="form-control" placeholder="Enter title...">
+                    <span asp-validation-for="Title" class="text-danger" style="color:red;"></span>
+                </div>
+                <div class="form-group">
+                    <label for="input-desc">Category</label>
+                    <textarea asp-for="Category" id="input-desc" class="form-control" placeholder="Enter category..."></textarea>
+                    <span asp-validation-for="Category" class="text-danger" style="color:red;"></span>
+                </div>
+
+                <div class="form-group" style="margin-top: 32px; display: flex; gap: 12px;">
+                    <button class="btn btn-success" type="submit">Update</button>
+                    <a asp-action="index" class="btn btn-cancel" id="btn-create-cancel">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>

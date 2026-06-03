@@ -2,5 +2,8 @@
 {
     public class DetailPortfolioVM
     {
+        public string Title { get; set; }
+        public string Category { get; set; }
+        public string Image { get; set; }
     }
 }

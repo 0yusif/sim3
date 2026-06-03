@@ -4,6 +4,7 @@ namespace sim2n.Models
 {
     public class Portfolio:BaseEntity
     {
+        [Required]
         public string Image { get; set; }
         [Required(ErrorMessage = "Kartın başlığı (Title) boş qala bilməz!")]
         [MaxLength(100, ErrorMessage = "Kartın başlığı (Title) 100 karakterden uzun ola bilməz!")]

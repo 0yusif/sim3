@@ -4184,11 +4184,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\user\\source\\repos\\sim2n\\sim2n.csproj",
+      "projectUniqueName": "C:\\Users\\user\\Desktop\\sim2n\\sim2n.csproj",
       "projectName": "sim2n",
-      "projectPath": "C:\\Users\\user\\source\\repos\\sim2n\\sim2n.csproj",
+      "projectPath": "C:\\Users\\user\\Desktop\\sim2n\\sim2n.csproj",
       "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\user\\source\\repos\\sim2n\\obj\\",
+      "outputPath": "C:\\Users\\user\\Desktop\\sim2n\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

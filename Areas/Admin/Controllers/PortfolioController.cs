@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using sim2n.Areas.Admin.ViewModels;
 using sim2n.DAL.Contexts;
@@ -12,6 +13,7 @@ using System.Threading.Tasks;
 
 namespace sim2n.Areas.Admin.Controllers
 {
+    [Authorize(Roles = "Admin,Moderator")]
     [Area("Admin")]
     public class PortfolioController : Controller
     {
@@ -73,6 +75,77 @@ namespace sim2n.Areas.Admin.Controllers
             await _context.Portfolios.AddAsync(portfolio);
             await _context.SaveChangesAsync();
 
+            return RedirectToAction(nameof(Index));
+        }
+
+        public async Task<IActionResult> Update(int? id)
+        {
+            if (id is null) return BadRequest();
+            Portfolio? portfolio = await _context.Portfolios.FirstOrDefaultAsync(p => p.Id == id);
+            if (portfolio is null) return NotFound();
+            UpdatePortfolioVM updatePortfolioVM = new()
+            {
+                Title = portfolio.Title,
+                Category = portfolio.Category,
+                Image = portfolio.Image
+            };
+            return View(updatePortfolioVM);
+
+        }
+        [HttpPost]
+
+
+        public async Task<IActionResult> Update(int? id, UpdatePortfolioVM updatePortfolioVM)
+        {
+            if (id is null) return BadRequest();
+            Portfolio portfolio = await _context.Portfolios.FirstOrDefaultAsync(p => p.Id == id);
+            if (portfolio is null) return NotFound();
+            if (!ModelState.IsValid) return View(updatePortfolioVM);
+            if (updatePortfolioVM.Photo is not null)
+            {
+                if (!updatePortfolioVM.Photo.CheckFileType("image/"))
+                {
+                    ModelState.AddModelError(nameof(updatePortfolioVM.Photo), "File type is incorrect!");
+                    return View(updatePortfolioVM);
+                }
+                if (!updatePortfolioVM.Photo.CheckFileSize(FileSize.MB, 1))
+                {
+                    ModelState.AddModelError(nameof(updatePortfolioVM.Photo), "File size is incorrect!");
+                    return View(updatePortfolioVM);
+                }
+                string fileName = await updatePortfolioVM.Photo.SaveFileAsync(_env.WebRootPath, "assets/images");
+                updatePortfolioVM.Image.DeleteFile(_env.WebRootPath, "assets/images");
+                portfolio.Image = fileName;
+            }
+            portfolio.Title = updatePortfolioVM.Title;
+            portfolio.Category = updatePortfolioVM.Category;
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+        public async Task<IActionResult> Detail(int? id)
+        {
+            if (id is null) return BadRequest();
+            Portfolio portfolio = await _context.Portfolios.FirstOrDefaultAsync(p => p.Id == id);
+            if (portfolio is null) return NotFound();
+            DetailPortfolioVM detailPortfolioVM = new()
+            {
+                Title = portfolio.Title,
+                Category = portfolio.Category,
+                Image = portfolio.Image
+            };
+            return View(detailPortfolioVM);
+
+        }
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id is null) return BadRequest();
+            Portfolio portfolio = await _context.Portfolios.FirstOrDefaultAsync(p => p.Id == id);
+            if (portfolio is null) return NotFound();
+
+            portfolio.Image.DeleteFile(_env.WebRootPath, "assets/images");
+            _context.Portfolios.Remove(portfolio);
+            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
     }
